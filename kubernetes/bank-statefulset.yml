@@ -1,0 +1,44 @@
+kind: StatefulSet
+apiVersion: apps/v1
+metadata:
+  name: sql-server
+  namespace: bank-ns
+
+spec:
+  serviceName: mysql-service
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql
+  template:
+    metadata:
+      name: bank-sql-pod
+      labels:
+        app: mysql
+    
+    spec:
+      containers:
+        - name: db
+          image: mysql:latest
+          ports:
+          - containerPort: 3306
+          volumeMounts:
+          - name: mysql-storage
+            mountPath: /var/lib/mysql
+      
+          env:
+          - name: MYSQL_HOST
+            value: "mysql-service"
+          - name: MYSQL_ROOT_PASSWORD
+            value: "root_pass"
+          - name : MYSQL_USER
+            value: "banking_user"
+          - name: MYSQL_PASSWORD
+            value : "banking_pass"
+          - name: MYSQL_DATABASE
+            value : "banking_system"
+      
+      volumes:
+      - name: mysql-storage
+        persistentVolumeClaim:
+          claimName: mysql-pvc

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions | SecureBank</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-bank">
+    <div class="container">
+      <a class="navbar-brand" href="/dashboard"><i class="bi bi-bank2"></i> SecureBank</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/deposit">Deposit</a></li>
+          <li class="nav-item"><a class="nav-link" href="/withdraw">Withdraw</a></li>
+          <li class="nav-item"><a class="nav-link" href="/transfer">Transfer</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/transactions">Transactions</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="doLogout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <h4 class="mb-0"><i class="bi bi-clock-history"></i> Transaction History</h4>
+      <form id="filterForm" class="d-flex gap-2 align-items-end flex-wrap">
+        <div>
+          <label class="form-label small mb-1">From</label>
+          <input type="date" class="form-control form-control-sm" id="from_date">
+        </div>
+        <div>
+          <label class="form-label small mb-1">To</label>
+          <input type="date" class="form-control form-control-sm" id="to_date">
+        </div>
+        <button type="submit" class="btn btn-bank btn-sm"><i class="bi bi-funnel"></i> Filter</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="clearFilter">Clear</button>
+      </form>
+    </div>
+
+    <div class="card card-bank">
+      <div class="table-responsive">
+        <table class="table table-bank align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Sender A/C</th>
+              <th>Receiver A/C</th>
+              <th>Amount</th>
+              <th>Opening Bal.</th>
+              <th>Closing Bal.</th>
+            </tr>
+          </thead>
+          <tbody id="txnBody">
+            <tr><td colspan="7" class="text-center py-4 text-muted">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/transactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: bank-app
+  namespace: bank-ns
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: bank
+  template:
+    metadata:
+      name: bank-pods
+      labels:
+        app: bank
+    
+    spec:
+      containers:
+      - name: bank-application
+        image: vishalpawar2672/bank-automate:latest
+        ports:
+          - containerPort: 5000
+        env:
+        - name: MYSQL_HOST
+          value: "mysql-service"
+
+        - name: MYSQL_PORT
+          value: "3306"
+
+        - name: MYSQL_USER
+          value: "banking_user"
+
+        - name: MYSQL_PASSWORD
+          value: "banking_pass"
+
+        - name: MYSQL_DATABASE
+          value: "banking_system"

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | SecureBank</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-bank">
+    <div class="container">
+      <a class="navbar-brand" href="/admin/dashboard"><i class="bi bi-shield-lock"></i> SecureBank Admin</a>
+      <div class="ms-auto">
+        <a href="#" class="nav-link text-white" onclick="adminLogout()"><i class="bi bi-box-arrow-right"></i> Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <h4 class="mb-3"><i class="bi bi-speedometer2"></i> Dashboard Overview</h4>
+
+    <div class="row g-3">
+      <div class="col-md-3 col-6">
+        <div class="stat-card bg-blue-gradient">
+          <div class="stat-label">Total Customers</div>
+          <div class="stat-value" id="statCustomers">0</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-card bg-navy">
+          <div class="stat-label">Total Transactions</div>
+          <div class="stat-value" id="statTxns">0</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-card bg-gold-gradient">
+          <div class="stat-label">Blocked Customers</div>
+          <div class="stat-value" id="statBlocked">0</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-card bg-success-gradient">
+          <div class="stat-label">Total Bank Balance</div>
+          <div class="stat-value" id="statBankBalance" style="font-size:1.2rem;">₹0.00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+      <div class="col-md-4">
+        <div class="card card-bank">
+          <div class="card-body">
+            <h6><i class="bi bi-plus-circle text-success"></i> Deposits</h6>
+            <p class="mb-0" id="statDeposits">0 txns / ₹0.00</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-bank">
+          <div class="card-body">
+            <h6><i class="bi bi-dash-circle text-danger"></i> Withdrawals</h6>
+            <p class="mb-0" id="statWithdrawals">0 txns / ₹0.00</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-bank">
+          <div class="card-body">
+            <h6><i class="bi bi-send text-primary"></i> Transfers</h6>
+            <p class="mb-0" id="statTransfers">0 txns / ₹0.00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="nav nav-tabs mt-4" id="adminTabs">
+      <li class="nav-item"><button class="nav-link active" data-tab="users">Customers</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="transactions">All Transactions</button></li>
+    </ul>
+
+    <!-- Users tab -->
+    <div id="usersTab" class="mt-3">
+      <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
+        <div class="input-group" style="max-width:320px;">
+          <input type="text" class="form-control" id="searchInput" placeholder="Search name, email, username, A/C...">
+          <button class="btn btn-bank" id="searchBtn"><i class="bi bi-search"></i></button>
+        </div>
+      </div>
+      <div class="card card-bank">
+        <div class="table-responsive">
+          <table class="table table-bank align-middle mb-0">
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Email</th><th>Username</th>
+                <th>Account No.</th><th>Balance</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody">
+              <tr><td colspan="8" class="text-center py-4 text-muted">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transactions tab -->
+    <div id="transactionsTab" class="mt-3 d-none">
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        <select class="form-select form-select-sm" style="max-width:160px;" id="typeFilter">
+          <option value="">All Types</option>
+          <option value="DEPOSIT">Deposit</option>
+          <option value="WITHDRAW">Withdraw</option>
+          <option value="TRANSFER">Transfer</option>
+        </select>
+        <input type="date" class="form-control form-control-sm" style="max-width:160px;" id="txnFrom">
+        <input type="date" class="form-control form-control-sm" style="max-width:160px;" id="txnTo">
+        <button class="btn btn-bank btn-sm" id="txnFilterBtn"><i class="bi bi-funnel"></i> Filter</button>
+      </div>
+      <div class="card card-bank">
+        <div class="table-responsive">
+          <table class="table table-bank align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Date</th><th>Type</th><th>Sender A/C</th><th>Receiver A/C</th>
+                <th>Amount</th><th>Opening</th><th>Closing</th>
+              </tr>
+            </thead>
+            <tbody id="allTxnBody">
+              <tr><td colspan="7" class="text-center py-4 text-muted">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

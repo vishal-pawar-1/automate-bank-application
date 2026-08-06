@@ -1,0 +1,77 @@
+stages:
+  - build
+  - push
+  - infra
+  - deploy
+
+build:
+  stage: build
+  tags:
+    - auto
+  script:
+    - docker --version
+    - docker build -t vishalpawar2672/bank-automate:latest .
+
+push:
+  stage: push
+  tags:
+    - auto
+  script:
+    - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+    - docker push vishalpawar2672/bank-automate:latest
+
+
+infra:
+  stage: infra
+  tags:
+    - auto
+
+  script:
+    # Create Kind cluster only if it doesn't exist
+    - |
+      if kind get clusters | grep -q "^bank-kind$"; then
+        echo "Kind cluster already exists."
+      else
+        kind create cluster --name bank-kind --config kubernetes/config.yml
+      fi
+
+    # Wait for cluster
+    - kubectl wait --for=condition=Ready node --all --timeout=180s
+
+    # Create Namespace only if it doesn't exist
+    - |
+      if kubectl get namespace bank-ns >/dev/null 2>&1; then
+        echo "Namespace already exists."
+      else
+        kubectl apply -f kubernetes/namespace.yml
+      fi
+
+    # Create PV only if it doesn't exist
+    - |
+      if kubectl get pv mysql-pv >/dev/null 2>&1; then
+        echo "PV already exists."
+      else
+        kubectl apply -f kubernetes/pv.yml
+      fi
+
+    # Create PVC only if it doesn't exist
+    - |
+      if kubectl get pvc mysql-pvc -n bank-ns >/dev/null 2>&1; then
+        echo "PVC already exists."
+      else
+        kubectl apply -f kubernetes/pvc.yml
+      fi
+
+deploy:
+  stage: deploy
+  tags:
+    - auto
+
+  script:
+    - kubectl apply -f kubernetes/mysql-service.yml
+    - kubectl apply -f kubernetes/bank-statefulset.yml
+    - kubectl apply -f kubernetes/bank-service.yml
+    - kubectl apply -f kubernetes/bank-deployment.yml
+
+    - kubectl rollout status deployment/bank-app -n bank-ns
+    - kubectl get all -n bank-ns

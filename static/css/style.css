@@ -1,0 +1,130 @@
+:root {
+  --brand-navy: #0b2447;
+  --brand-blue: #145da0;
+  --brand-gold: #d4af37;
+  --brand-light: #f4f7fb;
+  --brand-success: #1e7e34;
+  --brand-danger: #b02a37;
+}
+
+body {
+  background: var(--brand-light);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1c2733;
+}
+
+/* ---------- Navbar ---------- */
+.navbar-bank {
+  background: linear-gradient(90deg, var(--brand-navy), var(--brand-blue));
+}
+.navbar-bank .navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff !important;
+}
+.navbar-bank .nav-link {
+  color: #e3ecf7 !important;
+}
+.navbar-bank .nav-link.active,
+.navbar-bank .nav-link:hover {
+  color: var(--brand-gold) !important;
+}
+
+/* ---------- Auth pages ---------- */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%);
+  padding: 2rem 1rem;
+}
+.auth-card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  max-width: 960px;
+  width: 100%;
+}
+.auth-side {
+  background: linear-gradient(160deg, var(--brand-navy), var(--brand-blue));
+  color: #fff;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.auth-side h2 {
+  font-weight: 700;
+}
+.auth-side .bi {
+  color: var(--brand-gold);
+}
+
+/* ---------- Cards / Dashboard ---------- */
+.card-bank {
+  border: none;
+  border-radius: 0.9rem;
+  box-shadow: 0 6px 20px rgba(11, 36, 71, 0.08);
+}
+.stat-card {
+  border-radius: 0.9rem;
+  padding: 1.25rem 1.5rem;
+  color: #fff;
+}
+.stat-card .stat-label {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.stat-card .stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.bg-navy { background: var(--brand-navy); }
+.bg-blue-gradient { background: linear-gradient(135deg, var(--brand-blue), var(--brand-navy)); }
+.bg-gold-gradient { background: linear-gradient(135deg, #caa32b, #8a6d1a); }
+.bg-success-gradient { background: linear-gradient(135deg, #1e7e34, #10461e); }
+.bg-danger-gradient { background: linear-gradient(135deg, #b02a37, #5c151b); }
+
+.account-number-chip {
+  font-family: "Courier New", monospace;
+  letter-spacing: 2px;
+  font-weight: 700;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px dashed var(--brand-gold);
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  display: inline-block;
+}
+
+.badge-status-active { background: var(--brand-success); }
+.badge-status-blocked { background: var(--brand-danger); }
+
+.btn-bank {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: #fff;
+}
+.btn-bank:hover {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #fff;
+}
+
+.table-bank thead {
+  background: var(--brand-navy);
+  color: #fff;
+}
+
+.txn-amount-in { color: var(--brand-success); font-weight: 600; }
+.txn-amount-out { color: var(--brand-danger); font-weight: 600; }
+
+.form-label { font-weight: 600; color: var(--brand-navy); }
+
+#toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2000;
+}

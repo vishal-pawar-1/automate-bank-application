@@ -10,7 +10,7 @@ resource "aws_instance" "bank-ec2" {
       volume_type = "gp3"
     }
 
-    user_data = file("ec2.sh")
+    user_data = file("resource.sh")
 
     tags = {
         name = "bank-server1.0"

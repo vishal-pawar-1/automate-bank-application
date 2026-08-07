@@ -7,7 +7,7 @@ stages:
 build:
   stage: build
   tags:
-    - auto
+    - bank-automate
   script:
     - docker --version
     - docker build -t vishalpawar2672/bank-automate:latest .
@@ -15,7 +15,7 @@ build:
 push:
   stage: push
   tags:
-    - auto
+    - bank-automate
   script:
     - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
     - docker push vishalpawar2672/bank-automate:latest
@@ -24,7 +24,7 @@ push:
 infra:
   stage: infra
   tags:
-    - auto
+    - bank-automate
 
   script:
     # Create Kind cluster only if it doesn't exist
@@ -65,7 +65,7 @@ infra:
 deploy:
   stage: deploy
   tags:
-    - auto
+    - bank-automate
 
   script:
     - kubectl apply -f kubernetes/mysql-service.yml

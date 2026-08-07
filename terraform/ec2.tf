@@ -10,8 +10,9 @@ resource "aws_instance" "bank-ec2" {
       volume_type = "gp3"
     }
 
-    user_data = file("resource.sh")
-
+    user_data = templatefile("${path.module}/resource.sh", {
+  gitlab_runner_token = var.gitlab_runner_token
+})
     tags = {
         name = "bank-server1.0"
     }

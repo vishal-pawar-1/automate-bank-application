@@ -29,7 +29,8 @@ kind --version
 kubectl version --client
 
 echo "===== Installing GitLab Runner ====="
-curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | sudo bash
+curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh 
+sudo bash script.deb.sh
 sudo apt install gitlab-runner -y
 
 echo "===== Registering Runner ====="
@@ -41,3 +42,7 @@ sudo gitlab-runner register \
   --executor "shell" \
   --description "bank-runner"
 
+sudo usermod -aG docker gitlab-runner
+
+sudo systemctl start gitlab-runner
+sudo systemctl enable gitlab-runner

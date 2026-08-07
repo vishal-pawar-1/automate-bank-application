@@ -25,7 +25,10 @@ spec:
           volumeMounts:
           - name: mysql-storage
             mountPath: /var/lib/mysql
-      
+          - name: mysql-init
+            mountPath: /docker-entrypoint-initdb.d/schema.sql
+            subPath: schema.sql
+
           env:
           - name: MYSQL_HOST
             value: "mysql-service"
@@ -42,3 +45,6 @@ spec:
       - name: mysql-storage
         persistentVolumeClaim:
           claimName: mysql-pvc
+      - name: mysql-init
+        ConfigMap:
+        name: mysql-init

@@ -6,3 +6,5 @@ __pycache__/
 *.md
 venv/
 .vscode/
+kubernetes/
+terraform/

@@ -29,8 +29,7 @@ kind --version
 kubectl version --client
 
 echo "===== Installing GitLab Runner ====="
-curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh 
-sudo bash script.deb.sh
+curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | sudo bash
 sudo apt install gitlab-runner -y
 
 echo "===== Registering Runner ====="
